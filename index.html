@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027 | Creative Zone IT</title>
+<meta name="claude:search" content="A Bangla New Year 2027 greeting from Creative Zone IT with a 3D golden year and fireworks. Open the popup to read the message.">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#07142b;--gold:#d9b262;--paper:#fbf6ea;--ink:#1d2742;--wax:#8e1f2f;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--night)}
+body{min-height:100%;display:flex;overflow-x:hidden;background:radial-gradient(circle at 50% 0,#12284a,var(--night) 70%);color:var(--paper);font-family:'Hind Siliguri',sans-serif;text-align:center}
+#sky{z-index:0;position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;margin:auto;width:min(92vw,30rem);padding:24px 0}
+#three{display:block;width:100%;height:170px}
+h1,h2{font-family:'Galada',cursive;font-weight:400;line-height:1.5}
+h1{color:var(--gold);font-size:1.9rem}
+h2{color:var(--wax);font-size:1.9rem;margin:0 0 12px}
+#env{position:relative;display:block;width:100%;aspect-ratio:3/2;border:0;padding:0;background:#dfcd9f;border-radius:8px;cursor:pointer;box-shadow:0 30px 60px #0009}
+#env i{position:absolute;inset:0;background:#f3e8cc;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+#env b{position:absolute;left:50%;top:58%;translate:-50% -50%;width:74px;height:74px;border-radius:50%;background:var(--wax);color:var(--gold);border:3px double var(--gold);font:600 1.2rem/68px serif}
+#env,#letter{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s}
+#letter{background:var(--paper);color:var(--ink);padding:40px 28px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-10px;box-shadow:0 30px 70px #000a;line-height:1.9;font-size:1.1rem}
+#inside{animation:flip 1.2s ease both}
+@keyframes flip{from{opacity:0;transform:perspective(900px) rotateY(-90deg)}}
+#fire{position:fixed;left:50%;translate:-50% 0;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--gold);color:var(--night);border:0;border-radius:99px;padding:14px 30px;font:500 1.1rem 'Hind Siliguri',sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px #0008}
+main{padding-bottom:96px!important}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){#inside{animation:none}}
+[hidden]{display:none!important}
+#three{height:clamp(100px,22vh,170px)!important}
+h1,h2{font-size:clamp(1.45rem,7vw,1.9rem)!important;overflow-wrap:anywhere}
+#letter{padding:clamp(24px,8vw,40px) clamp(18px,6vw,28px)!important;font-size:clamp(1rem,4.2vw,1.1rem)!important}
+#env{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#fire{touch-action:manipulation}
+@media(max-height:500px){main{width:min(92vw,22rem)}#three{height:80px!important}}
+#three{filter:drop-shadow(0 2px 5px #000)}
+.hny{font-family:'Galada',cursive;font-size:clamp(2rem,10vw,3.2rem);line-height:1.4;color:var(--gold);text-shadow:0 0 18px #d9b26288}
+main{z-index:1}
+.hny,h1,#cover p{text-shadow:0 2px 6px #000,0 0 14px #000}
+#letter{background:none!important;border:0!important;outline:0!important;box-shadow:none!important;color:#fbf6ea!important;text-shadow:0 2px 6px #000,0 0 12px #000}
+#letter h2{color:var(--gold)}
+#cover{display:none}
+#letter{padding:8px 12px!important;transform:none!important}
+#letter h2{font-size:clamp(1.3rem,6vw,1.7rem)!important}
+#popup{position:fixed;inset:0;z-index:9;display:flex;padding:24px;background:#030a17e6}
+#popup>div{margin:auto;width:min(100%,22rem);padding:32px 24px;border:1px solid var(--gold);border-radius:16px;background:#12284a}
+#popup h2{color:var(--gold);margin:0 0 20px}
+#go{background:var(--gold);color:var(--night);border:0;border-radius:99px;padding:14px 30px;font:500 1.1rem 'Hind Siliguri',sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div id="popup" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div>
+    <h2 id="ptitle">Creative Zone IT পরিবারের সবাইকে নববর্ষের শুভেচ্ছা</h2>
+    <button id="go" type="button">খুলে দেখুন</button>
+  </div>
+</div>
+<main>
+  <div class="hny">Happy New Year</div>
+  <canvas id="three" aria-label="2027"></canvas>
+  <section id="cover">
+    <h1 id="title"></h1>
+    <button id="env" aria-label="চিঠি খোলো"><i></i><b>2027</b></button>
+    <p>খামটায় ছোঁয়া দাও</p>
+  </section>
+  <section id="inside">
+    <div id="letter">
+      <h2 id="head">শুভ নববর্ষ ২০২৭</h2>
+      <p>Creative Zone IT পরিবারের প্রতিটি সদস্য, সহকর্মী, শিক্ষার্থী, গ্রাহক ও শুভানুধ্যায়ীকে জানাই ২০২৭ সালের আন্তরিক শুভেচ্ছা। আপনাদের আস্থা, ভালোবাসা ও সহযোগিতায় আমাদের পথচলা সুন্দর হয়েছে।</p>
+      <p>নতুন বছর সবার ও সবার পরিবারের জীবনে বয়ে আনুক সুস্বাস্থ্য, শান্তি, সমৃদ্ধি ও নতুন সাফল্য। একসঙ্গে আরও সুন্দর একটি বছর কাটুক।</p>
+      <p>শুভেচ্ছান্তে,<br><strong>Creative Zone IT পরিবার</strong></p>
+    </div>
+  </section>
+</main>
+<button id="fire" type="button" hidden>আতশবাজি ফোটাও</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let px = 0, py = 0;
+addEventListener("pointermove", e => {
+  px = e.clientX/innerWidth - .5; py = e.clientY/innerHeight - .5;
+  for(const id of ["env","letter"]){
+    $(id).style.setProperty("--ry", px*18 + "deg");
+    $(id).style.setProperty("--rx", -py*14 + "deg");
+  }
+});
+
+function scene3d(){
+  const el = $("three"), w = el.clientWidth, h = el.clientHeight;
+  const r = new THREE.WebGLRenderer({canvas:el, alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2)); r.setSize(w,h,false);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, w/h, 1, 2000);
+  cam.position.z = Math.max(230, 470/(w/h));
+  const t = document.createElement("canvas"); t.width = 300; t.height = 110;
+  const g = t.getContext("2d");
+  g.font = "bold 100px Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText("2027",150,58);
+  const d = g.getImageData(0,0,300,110).data, pts = [];
+  for(let y=0;y<110;y+=3) for(let i=0;i<300;i+=3)
+    if(d[(y*300+i)*4+3] > 128) for(let z=-18;z<=18;z+=9) pts.push(i-150, 55-y, z);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pts,3));
+  const year = new THREE.Points(geo, new THREE.PointsMaterial({color:0xd9b262, size:2.6}));
+  scene.add(year);
+  addEventListener("resize", () => {
+    const nw = el.clientWidth, nh = el.clientHeight;
+    if(!nw || !nh) return;
+    r.setSize(nw,nh,false); cam.aspect = nw/nh;
+    cam.position.z = Math.max(230, 470/cam.aspect); cam.updateProjectionMatrix();
+  });
+  (function loop(ms){
+    year.rotation.y = still ? 0 : Math.sin((ms||0)/1400)*.6 + px;
+    year.rotation.x = py*.5;
+    r.render(scene,cam); requestAnimationFrame(loop);
+  })();
+}
+try { scene3d(); } catch(e) { $("three").hidden = true; }
+
+const cv = $("sky"), x = cv.getContext("2d");
+let parts = [];
+function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener("resize", size); size();
+let boom;
+function pop(){
+  if(!boom || document.hidden) return;
+  const len = boom.sampleRate*.5, buf = boom.createBuffer(1,len,boom.sampleRate), d = buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/len,4);
+  const src = boom.createBufferSource(), g = boom.createGain(), lp = boom.createBiquadFilter();
+  lp.frequency.value = 900; g.gain.value = .25; src.buffer = buf;
+  src.connect(lp).connect(g).connect(boom.destination); src.start();
+}
+const COLORS = ["#ff5a5f","#fff1d6","#ff9f6b","#7dffc3","#7ab8ff","#ff5fc8"];
+const pick = () => COLORS[Math.random()*COLORS.length|0];
+let rockets = [];
+function spark(px1, py1, vx, vy, color, decay){ parts.push({x:px1,y:py1,vx,vy,color,decay,life:1}); }
+// নিচ থেকে রকেট উঠে ফুটবে
+function burst(tx = cv.width*(.12+Math.random()*.76), ty = cv.height*(.08+Math.random()*.3)){
+  if(document.hidden) return;
+  rockets.push({x:tx, y:cv.height, ty, color:pick()});
+}
+function explode(r){
+  pop();
+  const size = Math.min(cv.width, cv.height)*.011 + 1.5, second = pick();
+  for(let i=0;i<110;i++){
+    const a = i/110*6.283, v = size*(i%2 ? 1 : .7)*(.9+Math.random()*.2);
+    spark(r.x, r.y, Math.cos(a)*v, Math.sin(a)*v, i%2 ? r.color : second, .014);
+  }
+}
+// নিচের রঙিন ঝর্ণা
+function fountain(){
+  if(document.hidden) return;
+  const fx = cv.width*(.1+Math.random()*.8), color = pick(), h = Math.sqrt(cv.height)*.3;
+  for(let i=0;i<30;i++) spark(fx, cv.height, (Math.random()-.5)*4, -h*(.6+Math.random()*.5), color, .011);
+}
+setInterval(() => { if(drawing) fountain(); }, 500);
+function line(x1,y1,x2,y2){ x.beginPath(); x.moveTo(x1,y1); x.lineTo(x2,y2); x.stroke(); }
+function draw(){
+  // আগের ফ্রেম ধীরে মুছে লম্বা লেজ তৈরি হয়
+  x.globalCompositeOperation = "destination-out";
+  x.globalAlpha = .18; x.fillStyle = "#000"; x.fillRect(0,0,cv.width,cv.height);
+  x.globalCompositeOperation = "lighter";
+  x.globalAlpha = 1; x.lineWidth = 2;
+  rockets = rockets.filter(r => {
+    const old = r.y;
+    r.y -= Math.max((r.y - r.ty)*.06, 4);
+    x.strokeStyle = r.color; line(r.x, old, r.x, r.y);
+    if(r.y > r.ty + 5) return true;
+    explode(r); return false;
+  });
+  parts = parts.filter(p => p.life > 0 && p.y < cv.height + 20);
+  for(const p of parts){
+    const ox = p.x, oy = p.y;
+    p.x += p.vx; p.y += p.vy; p.vx *= .97; p.vy = p.vy*.97 + .07; p.life -= p.decay;
+    x.globalAlpha = Math.max(p.life,0); x.strokeStyle = p.color; line(ox,oy,p.x,p.y);
+  }
+  x.globalCompositeOperation = "source-over";
+  requestAnimationFrame(draw);
+}
+
+function music(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return;
+  const a = new AC(); a.resume(); boom = a;
+  [523,659,784,1047,880,784,988,1047].forEach((f,i) => {
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + i*.3;
+    o.frequency.value = f;
+    g.gain.setValueAtTime(.14, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + 1.4);
+    o.connect(g).connect(a.destination);
+    o.start(t); o.stop(t + 1.4);
+  });
+}
+$("go").onclick = () => {
+  $("popup").hidden = true;
+  $("fire").hidden = false;
+  music();
+  if(!drawing){ drawing = true; draw(); }
+  for(let i=0;i<12;i++) setTimeout(() => burst(), i*200);
+};
+$("env").onclick = () => {
+  $("cover").hidden = true; $("inside").hidden = false;
+  music();
+  if(still) return;
+  for(let i=0;i<5;i++) setTimeout(() => burst(), i*250);
+  setInterval(() => { burst(); setTimeout(() => burst(), 300); }, 1100);
+};
+let drawing = !still;
+$("fire").addEventListener("pointerdown", e => e.stopPropagation());
+$("fire").onclick = () => {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!boom && AC) boom = new AC();
+  if(boom) boom.resume();
+  if(!drawing){ drawing = true; draw(); }
+  for(let i=0;i<6;i++) setTimeout(() => burst(), i*180);
+};
+if(!still){
+  draw(); setInterval(() => burst(), 1800);
+  addEventListener("pointerdown", e => burst(e.clientX, e.clientY));
+}
+</script>
+</body>
+</html>
